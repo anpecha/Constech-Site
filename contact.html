@@ -184,6 +184,16 @@
                                 </div>
                         </form>
                         <script>
+                            (function() {
+                              var produto = new URLSearchParams(window.location.search).get('produto');
+                              if (produto) {
+                                var campo = document.getElementById('comments');
+                                if (campo && !campo.value) campo.value = 'Tenho interesse em: ' + produto + '. ';
+                              }
+                            })();
+                            </script>
+                        
+                        <script>
                             // JavaScript inicial para desativar envios de formulário, se houver campos inválidos.
                             (function() {
                               'use strict';
