@@ -1,2 +1,19 @@
-
-/** ADD YOUR AWESOME CODES HERE **/
+/* Constech Tecnologia - design tokens e modernização mantendo a identidade atual */
+:root{
+  --constech-primary:#cdd51f;
+  --constech-dark:#201e21;
+  --constech-text:#393939;
+  --constech-muted:#6b6b6b;
+  --constech-surface:#ffffff;
+  --constech-surface-muted:#f2f3f5;
+  --constech-radius:10px;
+  --constech-shadow:0 10px 30px rgba(32,30,33,.10);
+}
+html{scroll-behavior:smooth}
+body{color:var(--constech-text)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--constech-primary);outline-offset:2px}
+.pricingTable{border-radius:var(--constech-radius);box-shadow:var(--constech-shadow);height:100%}
+#produto-destaque .col-md-4{padding:1.25rem}
+#produto-destaque h4{color:var(--constech-dark);font-weight:700}
+img{max-width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
