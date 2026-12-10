@@ -6,7 +6,7 @@ Site institucional da Constech Tecnologia.
 - Páginas estáticas em HTML na raiz (`index.html`, `services.html`, `pricing.html`, etc.)
 - `style.css`: estilos principais e identidade visual (Rubik, verde #cdd51f)
 - `css/custom.css`: tokens do design system e ajustes de modernização
-- `contact.php`: envio do formulário de contato (requer hospedagem com PHP e função mail())
+- Formulário de contato via Web3Forms (sem PHP; a access key pública fica em `contact.html`)
 
 ## Rodar localmente
 ```bash

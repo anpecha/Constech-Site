@@ -102,35 +102,27 @@
      CONTACT -->
      =============================================== */
     jQuery(document).ready(function() {
-        $('#contactform').submit(function() {
-            var action = $(this).attr('action');
-            $("#message").slideUp(750, function() {
-                $('#message').hide();
-                $('#submit')
-                    .after('<img src="images/ajax-loader.gif" class="loader" />')
-                    .attr('disabled', 'disabled');
-                $.post(action, {
-                        first_name: $('#first_name').val(),
-                        last_name: $('#last_name').val(),
-                        email: $('#email').val(),
-                        phone: $('#phone').val(),
-                        select_service: $('#select_service').val(),
-                        select_price: $('#select_price').val(),
-                        comments: $('#comments').val(),
-                        verify: $('#verify').val()
-                    },
-                    function(data) {
-                        document.getElementById('message').innerHTML = data;
-                        $('#message').slideDown('slow');
-                        $('#contactform img.loader').fadeOut('slow', function() {
-                            $(this).remove()
-                        });
-                        $('#submit').removeAttr('disabled');
-                        if (data.match('success') != null) $('#contactform').slideUp('slow');
+        $('#contactform').submit(function(event) {
+            event.preventDefault();
+            var form = this;
+            if (!form.checkValidity()) { form.classList.add('was-validated'); return; }
+            var $submit = $('#submit');
+            $submit.attr('disabled', 'disabled');
+            fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    if (data.success) {
+                        $('#message').html('<div class="alert alert-success">Mensagem enviada com sucesso. Obrigado pelo contato!</div>').slideDown('slow');
+                        form.reset();
+                        form.classList.remove('was-validated');
+                    } else {
+                        $('#message').html('<div class="alert alert-danger">Não foi possível enviar agora. Tente novamente ou fale conosco pelo telefone.</div>').slideDown('slow');
                     }
-                );
-            });
-            return false;
+                })
+                .catch(function() {
+                    $('#message').html('<div class="alert alert-danger">Não foi possível enviar agora. Tente novamente ou fale conosco pelo telefone.</div>').slideDown('slow');
+                })
+                .finally(function() { $submit.removeAttr('disabled'); });
         });
     });
 
