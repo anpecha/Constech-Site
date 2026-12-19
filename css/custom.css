@@ -17,3 +17,27 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 #produto-destaque h4{color:var(--constech-dark);font-weight:700}
 img{max-width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Appetito + certificado: molduras e blocos de conteúdo */
+.device-row{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;align-items:flex-end;margin:30px 0 10px}
+.device{text-align:center;max-width:100%}
+.device figcaption{margin-top:14px;font-weight:700;color:var(--constech-dark)}
+.device figcaption small{display:block;font-weight:400;color:var(--constech-muted)}
+.frame-totem{width:270px;max-width:82vw;margin:auto;background:#111;border-radius:26px;padding:14px 12px 34px;box-shadow:var(--constech-shadow);position:relative}
+.frame-totem::after{content:"";position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:54px;height:8px;border-radius:6px;background:#333}
+.frame-totem img,.frame-phone img{border-radius:14px;display:block;width:100%}
+.frame-phone{width:240px;max-width:76vw;margin:auto;background:#111;border-radius:34px;padding:12px;box-shadow:var(--constech-shadow)}
+.frame-laptop{width:560px;max-width:94vw;margin:auto}
+.frame-laptop .screen{background:#111;border-radius:16px 16px 0 0;padding:12px 12px 0;box-shadow:var(--constech-shadow)}
+.frame-laptop .screen img{display:block;width:100%;border-radius:6px 6px 0 0}
+.frame-laptop .base{height:16px;background:linear-gradient(#d9d9d9,#a9a9a9);border-radius:0 0 16px 16px}
+.feature-card{background:var(--constech-surface);border-radius:var(--constech-radius);box-shadow:var(--constech-shadow);padding:24px;height:100%;margin-bottom:24px}
+.feature-card h4{color:var(--constech-dark);font-weight:700}
+.feature-card .fa{color:#8a9400;font-size:26px;margin-bottom:10px}
+.seg-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0}
+.seg-list span{background:var(--constech-surface-muted);border:1px solid #e2e4d2;border-radius:22px;padding:8px 16px;font-weight:600}
+.faq-item{background:var(--constech-surface);border-radius:var(--constech-radius);box-shadow:var(--constech-shadow);padding:20px 24px;margin-bottom:16px;text-align:left}
+.faq-item h4{color:var(--constech-dark);font-weight:700}
+.cta-band{background:var(--constech-dark);color:#fff;border-radius:var(--constech-radius);padding:34px 24px;text-align:center}
+.cta-band h3{color:#fff}
+.note-box{background:#fbfbe9;border-left:5px solid var(--constech-primary);border-radius:8px;padding:18px 22px;margin:18px 0;text-align:left}
